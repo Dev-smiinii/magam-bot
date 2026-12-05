@@ -48,6 +48,7 @@ html {
   scroll-behavior: smooth;
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -58,6 +59,11 @@ body {
   line-height: 1.55;
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 img {
@@ -86,6 +92,64 @@ img {
 
 .hero-header {
   padding: 20px;
+}
+
+.page-tabs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 16px;
+  background: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(28, 36, 43, 0.08);
+  min-width: 0;
+}
+
+.page-tab-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.page-tab-btn:hover {
+  background: var(--navy-soft);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.page-tab-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(27, 59, 90, 0.22);
+}
+
+.page-tab-btn.is-active:hover {
+  background: #132c44;
+  border-color: #132c44;
+  color: #ffffff;
+}
+
+.page-panel {
+  min-width: 0;
+}
+
+.controls-card .action-bar {
+  margin-top: 0;
 }
 
 .hero-top {
@@ -1368,6 +1432,17 @@ textarea:focus-visible {
     font-size: 1.5rem;
   }
 
+  .page-tabs-bar {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .page-tab-btn {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 0.88rem;
+  }
+
   .form-row-2 {
     grid-template-columns: 1fr;
   }
@@ -1397,6 +1472,17 @@ textarea:focus-visible {
 @media (max-width: 375px) {
   .container {
     padding: 8px;
+  }
+
+  .page-tabs-bar {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .page-tab-btn {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 0.84rem;
   }
 
   .tab-btn {
@@ -1447,23 +1533,30 @@ textarea:focus-visible {
           <p class="brand-subtitle">동네 1인 가게가 문 닫은 밤(AFK) 사이 들어온 예약·문의를 규칙대로 자동 분류·임시 확정·초안 작성해 두고, 아침엔 예외 건만 1분 안에 결정합니다.</p>
         </div>
       </div>
-
-      <div class="action-bar" role="group" aria-label="핵심 3단계 실행">
-        <button type="button" id="btn-demo-load" class="btn-primary">예시 데이터로 체험하기</button>
-        <button type="button" id="btn-run-afk" class="btn-accent">야간 자동 응대 실행</button>
-        <button type="button" id="btn-demo-tour" class="btn-tour">데모 보기</button>
-        <button type="button" id="btn-reset" class="btn-ghost">초기화</button>
-        <a href="#report-section" class="btn btn-link">정확도·절감 리포트</a>
-        <a href="#plan" class="btn btn-ghost">기획 한눈에 보기</a>
-      </div>
-
-      <div class="workspace-bar" role="group" aria-label="업종 규칙 전환">
-        <span class="workspace-label">가게 업종 규칙:</span>
-        <button type="button" id="btn-ws-restaurant" class="btn-ws is-active" data-ws="ws_restaurant">식당 규칙</button>
-        <button type="button" id="btn-ws-salon" class="btn-ws" data-ws="ws_salon">미용실 규칙</button>
-        <button type="button" id="btn-ws-workshop" class="btn-ws" data-ws="ws_workshop">공방 규칙</button>
-      </div>
     </header>
+
+    <nav id="page-tabs-bar" class="page-tabs-bar" role="tablist" aria-label="화면 구역 탭">
+      <button type="button" id="page-tab-experience" class="page-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-experience" data-page-tab="experience">체험</button>
+      <button type="button" id="page-tab-report" class="page-tab-btn" role="tab" aria-selected="false" aria-controls="report-section" data-page-tab="report">정확도·절감 리포트</button>
+      <button type="button" id="page-tab-plan" class="page-tab-btn" role="tab" aria-selected="false" aria-controls="plan" data-page-tab="plan">기획 한눈에 보기</button>
+    </nav>
+
+    <div id="panel-experience" class="page-panel" role="tabpanel" aria-labelledby="page-tab-experience">
+      <section class="panel-card controls-card" aria-label="핵심 3단계 및 업종 규칙 선택">
+        <div class="action-bar" role="group" aria-label="핵심 3단계 실행">
+          <button type="button" id="btn-demo-load" class="btn-primary">예시 데이터로 체험하기</button>
+          <button type="button" id="btn-run-afk" class="btn-accent">야간 자동 응대 실행</button>
+          <button type="button" id="btn-demo-tour" class="btn-tour">데모 보기</button>
+          <button type="button" id="btn-reset" class="btn-ghost">초기화</button>
+        </div>
+
+        <div class="workspace-bar" role="group" aria-label="업종 규칙 전환">
+          <span class="workspace-label">가게 업종 규칙:</span>
+          <button type="button" id="btn-ws-restaurant" class="btn-ws is-active" data-ws="ws_restaurant">식당 규칙</button>
+          <button type="button" id="btn-ws-salon" class="btn-ws" data-ws="ws_salon">미용실 규칙</button>
+          <button type="button" id="btn-ws-workshop" class="btn-ws" data-ws="ws_workshop">공방 규칙</button>
+        </div>
+      </section>
 
     <section class="progress-strip" aria-label="핵심 3단계 진행 상태">
       <div id="step-pill-1" class="step-pill is-current">
@@ -1494,7 +1587,7 @@ textarea:focus-visible {
 
     <div id="error-banner" class="error-banner is-hidden" role="alert">
       <span id="error-text"></span>
-      <button type="button" id="btn-retry" class="btn-decline">다시 시도</button>
+      <span id="error-actions"></span>
     </div>
 
     <section class="rule-summary-card" aria-label="현재 선택 가게 규칙">
@@ -1606,8 +1699,9 @@ textarea:focus-visible {
         </div>
       </div>
     </section>
+    </div>
 
-    <section id="report-section" class="report-section" aria-label="30건 정확도 및 월 절감 리포트">
+    <section id="report-section" class="report-section page-panel" role="tabpanel" aria-labelledby="page-tab-report" aria-label="30건 정확도 및 월 절감 리포트" hidden>
       <h2>정확도·절감 리포트 (3업종 30건 실측)</h2>
       <p class="panel-desc">정답 라벨이 붙은 3업종 야간 문의 30건을 브라우저 내장 엔진으로 실시간 평가한 결과입니다.</p>
 
@@ -1779,7 +1873,7 @@ textarea:focus-visible {
       </div>
     </section>
 
-    <section id="plan" class="plan-section" aria-label="기획 한눈에 보기">
+    <section id="plan" class="plan-section page-panel" role="tabpanel" aria-labelledby="page-tab-plan" aria-label="기획 한눈에 보기" hidden>
       <div class="plan-head">
         <div>
           <h2>기획 한눈에 보기</h2>
@@ -3507,6 +3601,12 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   var DEMO_STEP_DELAY_MS = 2500;
   var DEMO_HIGHLIGHT_MS = 2000;
   var DEMO_TOTAL_STEPS = 5;
+  var PAGE_PANEL_IDS = {
+    experience: 'panel-experience',
+    report: 'report-section',
+    plan: 'plan'
+  };
+  var VALID_PAGE_TABS = ['experience', 'report', 'plan'];
   var demoState = {
     active: false,
     finished: false,
@@ -3744,6 +3844,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     var activeId = wsId || DEFAULT_WORKSPACE_ID;
     var defaultWs = findPresetStrict(activeId) || PRESETS[0];
     return {
+      activePageTab: 'experience',
       activeWorkspaceId: activeId,
       activeTab: 'all',
       selectedChannel: CHANNELS[0] || '카카오톡',
@@ -3918,6 +4019,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   function handleLoadDemo() {
     stopDemoIfUserAction();
     clearError();
+    state.activePageTab = 'experience';
     var ws = getEffectiveWorkspace(state.activeWorkspaceId);
     var wsState = ensureWorkspaceState(ws.id);
     wsState.items = buildInitialInquiriesForWorkspace(ws.id);
@@ -3939,6 +4041,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     stopDemoIfUserAction();
     isBusy = true;
     clearError();
+    state.activePageTab = 'experience';
     try {
       if (!ENGINE || typeof ENGINE.runAfkBatch !== 'function') {
         showError('분류 엔진을 불러오지 못했습니다. 다시 시도해 주세요.');
@@ -4018,6 +4121,32 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     state.uiStatus = 'success';
     persistState();
     render();
+  }
+
+  function handleSelectPageTab(pageTabKey) {
+    if (VALID_PAGE_TABS.indexOf(pageTabKey) === -1) return;
+    stopDemoIfUserAction();
+    state.activePageTab = pageTabKey;
+    renderPageTabs();
+    if (!demoState.internalCall && typeof window.scrollTo === 'function' && typeof window.scrollY === 'number' && window.scrollY > 120) {
+      try {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  function syncPageTabFromHash() {
+    if (typeof window.location === 'undefined' || !window.location.hash) return;
+    var hash = String(window.location.hash).replace(/^#/, '');
+    if (hash === 'report-section' || hash === 'report-metrics') {
+      state.activePageTab = 'report';
+    } else if (hash === 'plan' || hash === 'persona' || hash === 'journey' || hash === 'requirements') {
+      state.activePageTab = 'plan';
+    } else if (hash === 'panel-experience') {
+      state.activePageTab = 'experience';
+    }
   }
 
   function handleSelectTab(tabKey) {
@@ -4574,20 +4703,24 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     demoState.internalCall = true;
     try {
       if (stepNum === 1) {
+        state.activePageTab = 'experience';
         state.activeWorkspaceId = DEFAULT_WORKSPACE_ID;
         syncRuleEditorInputs(getEffectiveWorkspace(DEFAULT_WORKSPACE_ID));
         handleLoadDemo();
         demoState.bannerText = '데모 1/5 · 지금 하는 일: 예시 데이터 불러오기 (연남 작은부엌 야간 누적 문의 10건 적재)';
         targetEl = document.getElementById('btn-demo-load');
       } else if (stepNum === 2) {
+        state.activePageTab = 'experience';
         handleRunAfk();
         demoState.bannerText = '데모 2/5 · 지금 하는 일: 야간 자동 응대 실행 (규칙 대조 3분류·안전 격리·회신 초안 생성)';
         targetEl = document.getElementById('btn-run-afk');
       } else if (stepNum === 3) {
+        state.activePageTab = 'experience';
         handleSelectTab('owner_review');
         demoState.bannerText = "데모 3/5 · 지금 하는 일: '사장님 확인 대기' 탭 열기 (정원 초과·휴무·애매 문의 확인)";
         targetEl = document.getElementById('tab-owner-review');
       } else if (stepNum === 4) {
+        state.activePageTab = 'experience';
         var wsState = ensureWorkspaceState(state.activeWorkspaceId);
         var ownerTarget = null;
         for (var i = 0; i < wsState.items.length; i++) {
@@ -4615,6 +4748,8 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
           targetEl = document.getElementById('inquiry-list');
         }
       } else if (stepNum === 5) {
+        state.activePageTab = 'report';
+        renderPageTabs();
         demoState.bannerText = '데모 5/5 · 지금 하는 일: 지표 카드·정확도 리포트 확인 (30건 정확도 100% · 월 절감 곱셈표)';
         targetEl = document.getElementById('report-metrics') || document.getElementById('report-section');
       }
@@ -4716,6 +4851,34 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     }
   }
 
+  function renderPageTabs() {
+    var active = VALID_PAGE_TABS.indexOf(state.activePageTab) !== -1 ? state.activePageTab : 'experience';
+    state.activePageTab = active;
+
+    for (var i = 0; i < VALID_PAGE_TABS.length; i++) {
+      var key = VALID_PAGE_TABS[i];
+      var panel = document.getElementById(PAGE_PANEL_IDS[key]);
+      if (!panel) continue;
+      var isCurrent = key === active;
+      panel.hidden = !isCurrent;
+      if (isCurrent) {
+        if (typeof panel.removeAttribute === 'function') {
+          panel.removeAttribute('hidden');
+        }
+      } else if (typeof panel.setAttribute === 'function') {
+        panel.setAttribute('hidden', '');
+      }
+    }
+
+    var pageTabButtons = document.querySelectorAll('[data-page-tab]');
+    for (var b = 0; b < pageTabButtons.length; b++) {
+      var btn = pageTabButtons[b];
+      var isBtnActive = btn.getAttribute('data-page-tab') === active;
+      btn.classList.toggle('is-active', isBtnActive);
+      btn.setAttribute('aria-selected', isBtnActive ? 'true' : 'false');
+    }
+  }
+
   function renderBanners() {
     var fbEl = document.getElementById('feedback-banner');
     if (fbEl) {
@@ -4726,12 +4889,19 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     }
     var errEl = document.getElementById('error-banner');
     var errTextEl = document.getElementById('error-text');
+    var errActionsEl = document.getElementById('error-actions');
     if (errEl && errTextEl) {
       if (state.errorText) {
         errTextEl.textContent = state.errorText;
+        if (errActionsEl) {
+          errActionsEl.innerHTML = '<button type="button" id="btn-retry" class="btn-decline" data-error-action="retry">다시 시도</button>';
+        }
         errEl.classList.remove('is-hidden');
       } else {
         errTextEl.textContent = '';
+        if (errActionsEl) {
+          errActionsEl.innerHTML = '';
+        }
         errEl.classList.add('is-hidden');
       }
     }
@@ -5071,6 +5241,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     var wsState = ensureWorkspaceState(ws.id);
     var counts = getCounts(wsState.items);
 
+    renderPageTabs();
     renderWorkspaceHeader(ws);
     renderFormToggles();
     renderProgress();
@@ -5087,7 +5258,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     var btnRun = document.getElementById('btn-run-afk');
     var btnDemoTour = document.getElementById('btn-demo-tour');
     var btnReset = document.getElementById('btn-reset');
-    var btnRetry = document.getElementById('btn-retry');
+    var errBanner = document.getElementById('error-banner');
     var btnCopyAll = document.getElementById('btn-copy-all');
     var btnAddInquiry = document.getElementById('btn-add-inquiry');
     var btnSaveRules = document.getElementById('btn-save-rules');
@@ -5123,10 +5294,28 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
       });
     }
     if (btnResetRules) btnResetRules.addEventListener('click', handleResetRules);
-    if (btnRetry) {
-      btnRetry.addEventListener('click', function () {
+    if (errBanner) {
+      errBanner.addEventListener('click', function (ev) {
+        var targetNode = ev.target && ev.target.nodeType === 3 ? ev.target.parentElement : ev.target;
+        var btn = targetNode && typeof targetNode.closest === 'function' ? targetNode.closest('button[data-error-action="retry"]') : null;
+        if (!btn) return;
         clearError();
         render();
+      });
+    }
+
+    var pageTabButtons = document.querySelectorAll('[data-page-tab]');
+    for (var p = 0; p < pageTabButtons.length; p++) {
+      pageTabButtons[p].addEventListener('click', function (ev) {
+        var targetTab = ev.currentTarget.getAttribute('data-page-tab');
+        handleSelectPageTab(targetTab);
+      });
+    }
+
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('hashchange', function () {
+        syncPageTabFromHash();
+        renderPageTabs();
       });
     }
 
@@ -5194,6 +5383,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     loadDemo: handleLoadDemo,
     runAfk: handleRunAfk,
     switchWorkspace: handleSwitchWorkspace,
+    selectPageTab: handleSelectPageTab,
     selectTab: handleSelectTab,
     decide: handleDecision,
     addInquiry: handleAddInquiry,
@@ -5222,6 +5412,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   };
 
   restoreState();
+  syncPageTabFromHash();
   syncRuleEditorInputs(getEffectiveWorkspace(state.activeWorkspaceId));
   bindEvents();
   render();
