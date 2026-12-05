@@ -46,6 +46,8 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -54,7 +56,12 @@ body {
   color: var(--ink);
   font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
+  max-width: 100%;
   overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 
 .container {
@@ -74,6 +81,7 @@ body {
   padding: 18px;
   box-shadow: var(--shadow);
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .hero-header {
@@ -131,6 +139,7 @@ a.btn {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
+  max-width: 100%;
   padding: 10px 16px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -139,6 +148,8 @@ a.btn {
   font-size: 0.96rem;
   font-weight: 700;
   font-family: inherit;
+  text-align: center;
+  white-space: normal;
   cursor: pointer;
   text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
@@ -625,7 +636,7 @@ textarea:focus-visible {
 
 .timeline-board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -635,6 +646,7 @@ textarea:focus-visible {
   border-left: 4px solid var(--accent);
   border-radius: 10px;
   padding: 12px;
+  min-width: 0;
 }
 
 .timeline-slot-head {
@@ -741,6 +753,7 @@ textarea:focus-visible {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px;
+  min-width: 0;
 }
 
 .metric-box.metric-safe {
@@ -792,7 +805,10 @@ textarea:focus-visible {
 
 .table-scroll {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -844,6 +860,8 @@ textarea:focus-visible {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .reach-card p {
@@ -909,6 +927,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .persona-profile {
@@ -1081,6 +1100,8 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 8px;
   font-size: 0.9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .journey-card.is-afk {
@@ -1258,7 +1279,9 @@ textarea:focus-visible {
   .action-bar a.btn,
   .workspace-bar button,
   .card-actions button,
-  .plan-nav a.btn {
+  .plan-nav a.btn,
+  .journey-tabs button,
+  .form-actions button {
     flex: 1 1 auto;
   }
 
@@ -1531,7 +1554,7 @@ textarea:focus-visible {
             <tbody id="c1-before-after-body">
               <tr>
                 <td><strong>사용 전 (수동 응대)</strong></td>
-                <td id="c1-before-val">시뮬레이션 기준: 일 10건 × 건당 3.5분 = 일 35.0분 (현장 인터뷰 평균: [인터뷰 대기])</td>
+                <td id="c1-before-val">시뮬레이션 기준: 일 10건 × 건당 3.5분 = 일 35.0분 (현장 인터뷰 평균: [당일 인터뷰 예정])</td>
                 <td>당일 팀 밖 3명 이상 대상 평일 야간 문의 건수·수동 답장 소요 분 인터뷰 청취</td>
               </tr>
               <tr>
@@ -1599,27 +1622,27 @@ textarea:focus-visible {
             <tbody>
               <tr>
                 <td>1</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
               </tr>
               <tr>
                 <td>2</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
               </tr>
               <tr>
                 <td>3</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
-                <td>[인터뷰 대기]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
+                <td>[당일 인터뷰 예정]</td>
               </tr>
             </tbody>
           </table>
@@ -3656,7 +3679,8 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
       if (parsed.activeWorkspaceId && findPresetStrict(parsed.activeWorkspaceId)) {
         state.activeWorkspaceId = parsed.activeWorkspaceId;
       }
-      if (parsed.activeTab) {
+      var validTabs = ['all', 'owner_review', 'auto_tentative', 'simple_draft'];
+      if (parsed.activeTab && validTabs.indexOf(parsed.activeTab) !== -1) {
         state.activeTab = parsed.activeTab;
       }
       if (parsed.selectedChannel && CHANNELS.indexOf(parsed.selectedChannel) !== -1) {
@@ -4115,17 +4139,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     render();
   }
 
-  function copyTextToClipboard(text) {
-    var usedAsyncClipboard = false;
-    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        navigator.clipboard.writeText(text);
-        usedAsyncClipboard = true;
-      } catch (err) {
-        usedAsyncClipboard = false;
-      }
-    }
-    if (usedAsyncClipboard) return true;
+  function fallbackExecCopy(text) {
     try {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -4142,6 +4156,25 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     } catch (err) {
       return false;
     }
+  }
+
+  function copyTextToClipboard(text) {
+    var usedAsyncClipboard = false;
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        var clipPromise = navigator.clipboard.writeText(text);
+        if (clipPromise && typeof clipPromise.catch === 'function') {
+          clipPromise.catch(function () {
+            fallbackExecCopy(text);
+          });
+        }
+        usedAsyncClipboard = true;
+      } catch (err) {
+        usedAsyncClipboard = false;
+      }
+    }
+    if (usedAsyncClipboard) return true;
+    return fallbackExecCopy(text);
   }
 
   function handleCopyReply(inquiryId) {
@@ -4341,6 +4374,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
         errTextEl.textContent = state.errorText;
         errEl.classList.remove('is-hidden');
       } else {
+        errTextEl.textContent = '';
         errEl.classList.add('is-hidden');
       }
     }
@@ -4570,7 +4604,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
             '<td>' + stat.auto_tentative + '건</td>' +
             '<td>' + stat.simple_draft + '건</td>' +
             '<td>' + stat.owner_review + '건 (' + stat.human_review_pct + '%)</td>' +
-            '<td>' + (stat.safety_auto_confirm_leaks || 0) + '건</td>' +
+            '<td>' + (stat.safety_auto_confirm_leaks || 0) + '건 (격리 ' + (stat.safety_isolation_pct !== undefined ? stat.safety_isolation_pct : 100) + '%)</td>' +
           '</tr>'
         );
       }
@@ -4582,7 +4616,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
           '<td>' + sumAutoTentative + '건</td>' +
           '<td>' + sumSimpleDraft + '건</td>' +
           '<td>' + benchmarkCache.human_review_count + '건 (' + benchmarkCache.human_review_pct + '%)</td>' +
-          '<td>' + leaks + '건</td>' +
+          '<td>' + leaks + '건 (격리 ' + (benchmarkCache.safety_isolation_pct !== undefined ? benchmarkCache.safety_isolation_pct : 100) + '%)</td>' +
         '</tr>'
       );
       tableBodyEl.innerHTML = rows.join('');
@@ -4608,7 +4642,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
           c1AfterEl.textContent =
             '자동 처리 ' + benchmarkCache.auto_handled_pct + '%(0분) + 사장님 확인 대기 ' +
             Math.round((wsSampleCount || 10) * (100 - benchmarkCache.auto_handled_pct) / 100) +
-            '건 × 0.5분 = 일 ' + prod.after_daily_min + '분';
+            '건 × ' + PROD_DEFAULTS.owner_review_min_per_case + '분 = 일 ' + prod.after_daily_min + '분';
         }
         if (c1SavedEl) {
           c1SavedEl.textContent = prod.formula_text + ' (하루 ' + prod.daily_saved_min + '분 절감)';
@@ -4763,7 +4797,8 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     var listEl = document.getElementById('inquiry-list');
     if (listEl) {
       listEl.addEventListener('click', function (ev) {
-        var btn = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('button[data-action]') : null;
+        var targetNode = ev.target && ev.target.nodeType === 3 ? ev.target.parentElement : ev.target;
+        var btn = targetNode && typeof targetNode.closest === 'function' ? targetNode.closest('button[data-action]') : null;
         if (!btn) return;
         var action = btn.getAttribute('data-action');
         var id = btn.getAttribute('data-id');
