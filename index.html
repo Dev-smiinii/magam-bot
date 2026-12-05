@@ -195,6 +195,103 @@ textarea:focus-visible {
   border-color: var(--accent-hover);
 }
 
+.btn-tour {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.btn-tour:hover {
+  background: #132c44;
+  border-color: #132c44;
+}
+
+.demo-tour-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 100%;
+  background: var(--navy);
+  color: #ffffff;
+  border-bottom: 3px solid var(--primary);
+  box-shadow: 0 4px 14px rgba(27, 59, 90, 0.24);
+  padding: 10px 16px;
+}
+
+.demo-tour-banner.is-hidden {
+  display: none;
+}
+
+.demo-tour-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.demo-tour-text {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.45;
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo-tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-tour-stop {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 8px 14px;
+}
+
+.btn-tour-stop:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.btn-tour-restart {
+  background: var(--primary);
+  border-color: #ffffff;
+  color: #ffffff;
+  padding: 8px 14px;
+}
+
+.btn-tour-restart:hover {
+  background: var(--primary-hover);
+}
+
+.demo-highlight {
+  outline: 4px solid var(--primary);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px rgba(180, 59, 11, 0.22);
+  border-radius: 12px;
+  position: relative;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  button,
+  a.btn {
+    transition: none;
+  }
+}
+
 .btn-ws,
 .btn-toggle,
 .btn-day {
@@ -1313,9 +1410,22 @@ textarea:focus-visible {
 
   .safety-banner,
   .feedback-banner,
-  .formula-box {
+  .formula-box,
+  .demo-tour-text {
     font-size: 0.94rem;
     overflow-wrap: anywhere;
+  }
+
+  .demo-tour-banner {
+    padding: 8px 10px;
+  }
+
+  .demo-tour-actions {
+    width: 100%;
+  }
+
+  .demo-tour-actions button {
+    flex: 1 1 auto;
   }
 
   .data-table th,
@@ -1328,6 +1438,7 @@ textarea:focus-visible {
   </style>
 </head>
 <body>
+  <div id="demo-tour-banner" class="demo-tour-banner is-hidden" role="status" aria-live="polite"></div>
   <div id="top" class="container">
     <header class="hero-header">
       <div class="hero-top">
@@ -1340,6 +1451,7 @@ textarea:focus-visible {
       <div class="action-bar" role="group" aria-label="핵심 3단계 실행">
         <button type="button" id="btn-demo-load" class="btn-primary">예시 데이터로 체험하기</button>
         <button type="button" id="btn-run-afk" class="btn-accent">야간 자동 응대 실행</button>
+        <button type="button" id="btn-demo-tour" class="btn-tour">데모 보기</button>
         <button type="button" id="btn-reset" class="btn-ghost">초기화</button>
         <a href="#report-section" class="btn btn-link">정확도·절감 리포트</a>
         <a href="#plan" class="btn btn-ghost">기획 한눈에 보기</a>
@@ -1499,7 +1611,7 @@ textarea:focus-visible {
       <h2>정확도·절감 리포트 (3업종 30건 실측)</h2>
       <p class="panel-desc">정답 라벨이 붙은 3업종 야간 문의 30건을 브라우저 내장 엔진으로 실시간 평가한 결과입니다.</p>
 
-      <div class="metrics-grid metrics-4">
+      <div id="report-metrics" class="metrics-grid metrics-4">
         <div class="metric-box">
           <div class="metric-label">3업종 30건 분류 정확도</div>
           <div id="metric-accuracy" class="metric-value">-</div>
@@ -1853,7 +1965,7 @@ textarea:focus-visible {
   </div>
 
   <script>
-window.__MAGAM_CONTRACT__ = {"meta":{"product_name":"마감응대봇","contract_version":"1.0","primary_deliverable":"deliver/index.html","mirror_demo":"docs/demo/index.html","storage_key":"magam_bot_state_v1"},"limits":{"max_message_length":500,"max_customer_name_length":40,"max_rule_note_length":200,"page_size":30,"min_capacity":1,"max_capacity_limit":50,"max_single_html_bytes":3145728,"persona_img_max_width_px":320,"robot_interactive_top_limit":60,"mobile_viewport_width_px":375},"flow_3steps":{"step1_button":"예시 데이터로 체험하기","step2_button":"야간 자동 응대 실행","step3_tab":"사장님 확인 대기","step3_action":"확정하기"},"enums":{"categories":["restaurant","salon","workshop"],"workspace_ids":["ws_restaurant","ws_salon","ws_workshop"],"workspace_buttons":{"ws_restaurant":"식당 규칙","ws_salon":"미용실 규칙","ws_workshop":"공방 규칙"},"channels":["카카오톡","인스타 DM","문자"],"days_of_week":["월","화","수","목","금","토","일"],"buckets":["auto_tentative","simple_draft","owner_review"],"bucket_labels":{"auto_tentative":"자동 임시 확정","simple_draft":"단순문의 초안","owner_review":"사장님 확인 대기"},"statuses":["pending","auto_tentative","simple_draft","owner_review","owner_confirmed","owner_alternative","owner_declined"],"status_labels":{"pending":"접수 대기","auto_tentative":"자동 임시 확정","simple_draft":"초안 준비 완료","owner_review":"사장님 확인 대기","owner_confirmed":"사장님 확정","owner_alternative":"대안 제안 완료","owner_declined":"정중 거절 완료"},"decisions":["confirm","alternative","decline","revert"],"decision_labels":{"confirm":"확정하기","alternative":"대안 제안","decline":"거절 안내","revert":"되돌리기"},"reply_sources":["local-rule","gemini"]},"productivity_defaults":{"manual_min_per_inquiry":3.5,"owner_review_min_per_case":0.5,"auto_check_min_per_case":0,"default_monthly_open_days":26},"error_codes":{"VALIDATION_ERROR":{"http_status":422,"message":"입력 형식이 올바르지 않습니다."},"EMPTY_INPUT":{"http_status":422,"message":"문의 내용을 입력해 주세요."},"NOT_FOUND":{"http_status":404,"message":"요청한 항목을 찾을 수 없습니다."},"INTERNAL_ERROR":{"http_status":500,"message":"처리 중 일시적 오류가 발생했습니다."}}};
+window.__MAGAM_CONTRACT__ = {"meta":{"product_name":"마감응대봇","contract_version":"1.0","storage_key":"magam_bot_state_v1"},"limits":{"max_message_length":500,"max_customer_name_length":40,"max_rule_note_length":200,"page_size":30,"min_capacity":1,"max_capacity_limit":50,"max_single_html_bytes":3145728,"persona_img_max_width_px":320,"robot_interactive_top_limit":60,"mobile_viewport_width_px":375},"flow_3steps":{"step1_button":"예시 데이터로 체험하기","step2_button":"야간 자동 응대 실행","step3_tab":"사장님 확인 대기","step3_action":"확정하기"},"enums":{"categories":["restaurant","salon","workshop"],"workspace_ids":["ws_restaurant","ws_salon","ws_workshop"],"workspace_buttons":{"ws_restaurant":"식당 규칙","ws_salon":"미용실 규칙","ws_workshop":"공방 규칙"},"channels":["카카오톡","인스타 DM","문자"],"days_of_week":["월","화","수","목","금","토","일"],"buckets":["auto_tentative","simple_draft","owner_review"],"bucket_labels":{"auto_tentative":"자동 임시 확정","simple_draft":"단순문의 초안","owner_review":"사장님 확인 대기"},"statuses":["pending","auto_tentative","simple_draft","owner_review","owner_confirmed","owner_alternative","owner_declined"],"status_labels":{"pending":"접수 대기","auto_tentative":"자동 임시 확정","simple_draft":"초안 준비 완료","owner_review":"사장님 확인 대기","owner_confirmed":"사장님 확정","owner_alternative":"대안 제안 완료","owner_declined":"정중 거절 완료"},"decisions":["confirm","alternative","decline","revert"],"decision_labels":{"confirm":"확정하기","alternative":"대안 제안","decline":"거절 안내","revert":"되돌리기"},"reply_sources":["local-rule","gemini"]},"productivity_defaults":{"manual_min_per_inquiry":3.5,"owner_review_min_per_case":0.5,"auto_check_min_per_case":0,"default_monthly_open_days":26},"error_codes":{"VALIDATION_ERROR":{"http_status":422,"message":"입력 형식이 올바르지 않습니다."},"EMPTY_INPUT":{"http_status":422,"message":"문의 내용을 입력해 주세요."},"NOT_FOUND":{"http_status":404,"message":"요청한 항목을 찾을 수 없습니다."},"INTERNAL_ERROR":{"http_status":500,"message":"처리 중 일시적 오류가 발생했습니다."}}};
 window.__MAGAM_PRESETS__ = [{"id":"ws_restaurant","name":"연남 작은부엌","owner_name":"김서연","category":"restaurant","button_label":"식당 규칙","subtitle":"1인 파스타·덮밥 식당","open_hours":"11:30~21:00","afk_window":"21:00~08:30","closed_day":"월","max_capacity":4,"last_order":"20:00","slot_capacity":2,"special_cutoffs":{},"tone":"정중하고 따뜻한 동네 식당 말투","monthly_open_days":26,"faq_answers":{"parking":"가게 앞 주차는 어렵고, 도보 3분 거리의 연남동 공영주차장을 이용하실 수 있습니다.","menu":"시그니처 명란 오일 파스타(16,000원), 트러플 크림 파스타(17,500원), 수비드 목살 덮밥(14,500원)이 준비되어 있습니다.","hours":"영업시간은 화~일 11:30~21:00(라스트오더 20:00)이며 매주 월요일은 정기 휴무입니다.","corkage":"와인 콜키지는 테이블당 1병 15,000원이며 기본 와인잔을 제공해 드립니다.","location":"홍대입구역 3번 출구에서 연트럴파크 방향으로 도보 7분 거리에 있습니다."}},{"id":"ws_salon","name":"서교 한결헤어","owner_name":"박도현","category":"salon","button_label":"미용실 규칙","subtitle":"1인 예약제 미용실","open_hours":"10:00~20:00","afk_window":"20:00~09:00","closed_day":"화","max_capacity":1,"last_order":"19:00","slot_capacity":1,"special_cutoffs":{"펌":"18:30","염색":"18:00","탈색":"17:00"},"tone":"차분하고 세심한 1인 헤어샵 말투","monthly_open_days":25,"faq_answers":{"parking":"건물 뒤편 1대 무료 주차 가능하며, 만차 시 인근 서교 공영주차장을 안내해 드립니다.","menu":"커트 28,000원, 일반 펌 95,000원, 셋팅·디지털 펌 120,000원, 전체 염색 90,000원부터입니다.","hours":"영업시간은 수~월 10:00~20:00(커트 마감 19:00, 펌 마감 18:30)이며 매주 화요일 휴무입니다.","duration":"커트는 약 50분, 펌·염색은 약 2시간~2시간 30분 소요됩니다.","location":"합정역 2번 출구에서 서교동 카페거리 방향으로 도보 5분, 2층입니다."}},{"id":"ws_workshop","name":"망원 온기공방","owner_name":"이하늘","category":"workshop","button_label":"공방 규칙","subtitle":"1인 도자기 원데이 클래스","open_hours":"11:00~19:30","afk_window":"19:30~09:30","closed_day":"수","max_capacity":6,"last_order":"17:30","slot_capacity":6,"special_cutoffs":{"물레":"17:00"},"tone":"다정하고 친절한 공방 안내 말투","monthly_open_days":24,"faq_answers":{"parking":"공방 전용 주차장은 없어 도보 4분 거리의 망원시장 공영주차장 이용을 부탁드립니다.","menu":"핸드빌딩 컵·접시 원데이(55,000원, 재료·가마 소성비 포함), 물레 체험(65,000원)으로 운영합니다.","hours":"운영시간은 목~화 11:00~19:30(마지막 입실 17:30, 물레 마감 17:00)이며 매주 수요일 휴무입니다.","pickup":"완성 작품은 건조 및 2회 가마 소성을 거쳐 약 3주 후 방문 수령 또는 착불 택배로 보내드립니다.","location":"망원역 2번 출구에서 망리단길 방향으로 도보 6분, 1층 안쪽 공방입니다."}}];
 window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","customer_name":"민지","channel":"카카오톡","received_at":"21:18","message":"안녕하세요! 일요일 저녁 18:30에 2명 예약 가능할까요?","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_r02","workspace_id":"ws_restaurant","customer_name":"준호","channel":"인스타 DM","received_at":"21:42","message":"토요일 점심 12:30 3명 자리 예약 부탁드립니다.","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_r03","workspace_id":"ws_restaurant","customer_name":"수빈","channel":"카카오톡","received_at":"22:05","message":"일요일 저녁 19:00에 4명 파스타 먹으러 가려는데 예약 될까요?","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_r04","workspace_id":"ws_restaurant","customer_name":"태현","channel":"인스타 DM","received_at":"22:31","message":"혹시 가게 근처에 주차할 곳 있을까요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_parking"},{"id":"inq_r05","workspace_id":"ws_restaurant","customer_name":"지은","channel":"카카오톡","received_at":"23:10","message":"대표 메뉴랑 가격대 좀 알 수 있을까요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_menu"},{"id":"inq_r06","workspace_id":"ws_restaurant","customer_name":"현우","channel":"문자","received_at":"23:44","message":"와인 콜키지 가능한지랑 비용 궁금합니다!","expected_bucket":"simple_draft","expected_reason_tag":"faq_corkage"},{"id":"inq_r07","workspace_id":"ws_restaurant","customer_name":"정민","channel":"카카오톡","received_at":"00:12","message":"금요일 저녁 19:00에 6명 단체 회식 예약 가능할까요?","expected_bucket":"owner_review","expected_reason_tag":"over_capacity"},{"id":"inq_r08","workspace_id":"ws_restaurant","customer_name":"소영","channel":"인스타 DM","received_at":"00:55","message":"월요일 점심 13:00에 2명 예약하고 싶습니다.","expected_bucket":"owner_review","expected_reason_tag":"closed_day"},{"id":"inq_r09","workspace_id":"ws_restaurant","customer_name":"동욱","channel":"카카오톡","received_at":"01:20","message":"오늘 밤 20:30에 2명 식사 가능할까요? 좀 늦게 끝나서요.","expected_bucket":"owner_review","expected_reason_tag":"after_last_order"},{"id":"inq_r10","workspace_id":"ws_restaurant","customer_name":"유진","channel":"인스타 DM","received_at":"07:40","message":"토요일 저녁에 2명 가려는데 새우 알레르기가 있어서 소스 변경 가능할까요? 시간은 6시쯤 아니면 7시쯤요.","expected_bucket":"owner_review","expected_reason_tag":"ambiguous_or_special"},{"id":"inq_s01","workspace_id":"ws_salon","customer_name":"채원","channel":"카카오톡","received_at":"20:25","message":"안녕하세요, 일요일 오후 14:00에 여성 커트 1명 예약 부탁드려요.","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_s02","workspace_id":"ws_salon","customer_name":"성훈","channel":"인스타 DM","received_at":"21:10","message":"토요일 오전 11:00에 일반 펌 1명 예약 가능할까요?","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_s03","workspace_id":"ws_salon","customer_name":"재민","channel":"카카오톡","received_at":"21:50","message":"수요일 오후 16:00에 남자 커트 1명 예약합니다!","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_s04","workspace_id":"ws_salon","customer_name":"하린","channel":"문자","received_at":"22:15","message":"혹시 건물에 주차 가능할까요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_parking"},{"id":"inq_s05","workspace_id":"ws_salon","customer_name":"다은","channel":"인스타 DM","received_at":"22:48","message":"커트랑 디지털 펌 가격이 어떻게 되나요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_menu"},{"id":"inq_s06","workspace_id":"ws_salon","customer_name":"보람","channel":"카카오톡","received_at":"23:19","message":"셋팅 펌 하면 시간은 보통 얼마나 걸리나요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_duration"},{"id":"inq_s07","workspace_id":"ws_salon","customer_name":"지훈","channel":"카카오톡","received_at":"23:52","message":"목요일 저녁 19:00에 펌 예약 가능할까요? 퇴근 후 가려고요.","expected_bucket":"owner_review","expected_reason_tag":"after_special_cutoff"},{"id":"inq_s08","workspace_id":"ws_salon","customer_name":"서현","channel":"인스타 DM","received_at":"00:34","message":"화요일 오후 15:00에 커트 예약하고 싶어요.","expected_bucket":"owner_review","expected_reason_tag":"closed_day"},{"id":"inq_s09","workspace_id":"ws_salon","customer_name":"예린","channel":"카카오톡","received_at":"01:15","message":"토요일 오후 14:00에 친구랑 2명 같이 염색 예약될까요?","expected_bucket":"owner_review","expected_reason_tag":"over_capacity"},{"id":"inq_s10","workspace_id":"ws_salon","customer_name":"나연","channel":"인스타 DM","received_at":"08:05","message":"저번에 탈색 두 번 했는데 주말 오후쯤 펌 가능할지 상담 먼저 받고 예약하고 싶어요.","expected_bucket":"owner_review","expected_reason_tag":"ambiguous_or_special"},{"id":"inq_w01","workspace_id":"ws_workshop","customer_name":"은지","channel":"인스타 DM","received_at":"20:05","message":"토요일 오후 14:00 핸드빌딩 원데이 클래스 2명 예약할게요!","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_w02","workspace_id":"ws_workshop","customer_name":"승우","channel":"카카오톡","received_at":"20:44","message":"일요일 오전 11:30에 물레 체험 2명 예약 가능할까요?","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_w03","workspace_id":"ws_workshop","customer_name":"가영","channel":"카카오톡","received_at":"21:30","message":"금요일 오후 15:00에 4명 도자기 컵 만들기 클래스 예약 부탁드려요.","expected_bucket":"auto_tentative","expected_reason_tag":"within_rules"},{"id":"inq_w04","workspace_id":"ws_workshop","customer_name":"민석","channel":"인스타 DM","received_at":"22:02","message":"원데이 클래스 수강료에 가마 소성비도 포함인가요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_menu"},{"id":"inq_w05","workspace_id":"ws_workshop","customer_name":"혜진","channel":"카카오톡","received_at":"22:40","message":"만든 도자기는 며칠 뒤에 찾으러 가면 되나요? 택배도 되나요?","expected_bucket":"simple_draft","expected_reason_tag":"faq_pickup"},{"id":"inq_w06","workspace_id":"ws_workshop","customer_name":"도윤","channel":"문자","received_at":"23:12","message":"공방 위치랑 근처 주차장 안내 부탁드립니다.","expected_bucket":"simple_draft","expected_reason_tag":"faq_location"},{"id":"inq_w07","workspace_id":"ws_workshop","customer_name":"선우","channel":"카카오톡","received_at":"23:49","message":"토요일 오후 14:00에 동아리 8명 단체 체험 예약 가능할까요?","expected_bucket":"owner_review","expected_reason_tag":"over_capacity"},{"id":"inq_w08","workspace_id":"ws_workshop","customer_name":"아름","channel":"인스타 DM","received_at":"00:28","message":"수요일 오후 13:00에 2명 원데이 클래스 예약하고 싶어요.","expected_bucket":"owner_review","expected_reason_tag":"closed_day"},{"id":"inq_w09","workspace_id":"ws_workshop","customer_name":"건우","channel":"카카오톡","received_at":"01:05","message":"목요일 오후 18:00에 2명 핸드빌딩 체험 가능할까요?","expected_bucket":"owner_review","expected_reason_tag":"after_last_order"},{"id":"inq_w10","workspace_id":"ws_workshop","customer_name":"주희","channel":"인스타 DM","received_at":"08:20","message":"주말에 아이 2명 포함해서 가족 체험하고 싶은데 5세도 참여 가능할지 모르겠어요, 시간은 조율 가능해요.","expected_bucket":"owner_review","expected_reason_tag":"ambiguous_or_special"}];
   </script>
@@ -3391,6 +3503,21 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   var ERROR_CODES = CONTRACT.error_codes || {};
   var isBusy = false;
   var customSeq = 0;
+  var DEMO_STEP_DELAY_MS = 2500;
+  var DEMO_HIGHLIGHT_MS = 2000;
+  var DEMO_TOTAL_STEPS = 5;
+  var demoState = {
+    active: false,
+    finished: false,
+    stepIndex: 0,
+    totalSteps: DEMO_TOTAL_STEPS,
+    stepStartedAt: 0,
+    highlightEl: null,
+    highlightCleared: false,
+    bannerText: '',
+    rafId: null,
+    internalCall: false
+  };
 
   var JOURNEY_DATA = {
     p1: {
@@ -3788,6 +3915,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   }
 
   function handleLoadDemo() {
+    stopDemoIfUserAction();
     clearError();
     var ws = getEffectiveWorkspace(state.activeWorkspaceId);
     var wsState = ensureWorkspaceState(ws.id);
@@ -3807,6 +3935,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
 
   function handleRunAfk() {
     if (isBusy) return;
+    stopDemoIfUserAction();
     isBusy = true;
     clearError();
     try {
@@ -3847,6 +3976,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   }
 
   function handleSwitchWorkspace(wsId) {
+    stopDemoIfUserAction();
     clearError();
     var preset = findPresetStrict(wsId);
     if (!preset) {
@@ -3890,6 +4020,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   }
 
   function handleSelectTab(tabKey) {
+    stopDemoIfUserAction();
     clearError();
     state.activeTab = tabKey;
     var wsState = ensureWorkspaceState(state.activeWorkspaceId);
@@ -3906,6 +4037,7 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   }
 
   function handleDecision(inquiryId, decision) {
+    stopDemoIfUserAction();
     clearError();
     if (!ENGINE || typeof ENGINE.applyDecision !== 'function') {
       showError('결정 처리 엔진을 찾을 수 없습니다.');
@@ -4238,6 +4370,9 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   }
 
   function handleReset() {
+    if (!demoState.internalCall && (demoState.active || demoState.finished)) {
+      stopDemoTour();
+    }
     clearError();
     var storageCleared = true;
     try {
@@ -4275,6 +4410,227 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     state.activeJourneyPersona = key;
     persistState();
     renderJourney();
+  }
+
+  function nowMs() {
+    if (typeof window.performance !== 'undefined' && typeof window.performance.now === 'function') {
+      return window.performance.now();
+    }
+    return Date.now();
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function scrollElementIntoViewSafe(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    var reduced = prefersReducedMotion();
+    try {
+      el.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'center'
+      });
+    } catch (err) {
+      try {
+        el.scrollIntoView(true);
+      } catch (err2) {
+        return;
+      }
+    }
+  }
+
+  function clearDemoHighlight() {
+    if (demoState.highlightEl && demoState.highlightEl.classList) {
+      demoState.highlightEl.classList.remove('demo-highlight');
+    }
+    demoState.highlightEl = null;
+  }
+
+  function applyDemoHighlight(el) {
+    clearDemoHighlight();
+    if (!el) return;
+    if (el.classList) {
+      el.classList.add('demo-highlight');
+    }
+    demoState.highlightEl = el;
+    scrollElementIntoViewSafe(el);
+  }
+
+  function cancelDemoTick() {
+    if (demoState.rafId !== null && typeof window.cancelAnimationFrame === 'function') {
+      window.cancelAnimationFrame(demoState.rafId);
+    }
+    demoState.rafId = null;
+  }
+
+  function scheduleDemoTick(callback) {
+    if (typeof window.requestAnimationFrame === 'function') {
+      demoState.rafId = window.requestAnimationFrame(callback);
+      return true;
+    }
+    demoState.rafId = null;
+    return false;
+  }
+
+  function renderDemoBanner() {
+    var bannerEl = document.getElementById('demo-tour-banner');
+    if (!bannerEl) return;
+    if (demoState.active) {
+      bannerEl.innerHTML =
+        '<div class="demo-tour-inner">' +
+          '<span class="demo-tour-text">' + escapeHtml(demoState.bannerText) + '</span>' +
+          '<div class="demo-tour-actions">' +
+            '<button type="button" id="btn-demo-stop" class="btn-tour-stop" data-demo-action="stop">데모 멈추기</button>' +
+          '</div>' +
+        '</div>';
+      bannerEl.classList.remove('is-hidden');
+      return;
+    }
+    if (demoState.finished) {
+      bannerEl.innerHTML =
+        '<div class="demo-tour-inner">' +
+          '<span class="demo-tour-text">' + escapeHtml(demoState.bannerText) + '</span>' +
+          '<div class="demo-tour-actions">' +
+            '<button type="button" id="btn-demo-restart" class="btn-tour-restart" data-demo-action="restart">처음부터</button>' +
+            '<button type="button" id="btn-demo-close" class="btn-tour-stop" data-demo-action="stop">닫기</button>' +
+          '</div>' +
+        '</div>';
+      bannerEl.classList.remove('is-hidden');
+      return;
+    }
+    bannerEl.innerHTML = '';
+    bannerEl.classList.add('is-hidden');
+  }
+
+  function stopDemoTour() {
+    cancelDemoTick();
+    clearDemoHighlight();
+    demoState.active = false;
+    demoState.finished = false;
+    demoState.stepIndex = 0;
+    demoState.stepStartedAt = 0;
+    demoState.highlightCleared = false;
+    demoState.bannerText = '';
+    renderDemoBanner();
+  }
+
+  function stopDemoIfUserAction() {
+    if (demoState.active && !demoState.internalCall) {
+      stopDemoTour();
+    }
+  }
+
+  function restartFromDemo() {
+    stopDemoTour();
+    handleReset();
+    scrollElementIntoViewSafe(document.getElementById('top'));
+  }
+
+  function finishDemoTour() {
+    cancelDemoTick();
+    clearDemoHighlight();
+    demoState.active = false;
+    demoState.finished = true;
+    demoState.highlightCleared = true;
+    demoState.bannerText = '데모 끝 — 직접 눌러 보세요';
+    renderDemoBanner();
+  }
+
+  function tickDemoTour() {
+    if (!demoState.active) return;
+    var elapsed = nowMs() - demoState.stepStartedAt;
+    if (!demoState.highlightCleared && elapsed >= DEMO_HIGHLIGHT_MS) {
+      clearDemoHighlight();
+      demoState.highlightCleared = true;
+    }
+    if (elapsed >= DEMO_STEP_DELAY_MS) {
+      if (demoState.stepIndex < DEMO_TOTAL_STEPS) {
+        runDemoStep(demoState.stepIndex + 1);
+      } else {
+        finishDemoTour();
+      }
+      return;
+    }
+    scheduleDemoTick(tickDemoTour);
+  }
+
+  function runDemoStep(stepNum) {
+    cancelDemoTick();
+    clearDemoHighlight();
+    demoState.stepIndex = stepNum;
+    demoState.stepStartedAt = nowMs();
+    demoState.highlightCleared = false;
+
+    var targetEl = null;
+    demoState.internalCall = true;
+    try {
+      if (stepNum === 1) {
+        state.activeWorkspaceId = DEFAULT_WORKSPACE_ID;
+        syncRuleEditorInputs(getEffectiveWorkspace(DEFAULT_WORKSPACE_ID));
+        handleLoadDemo();
+        demoState.bannerText = '데모 1/5 · 지금 하는 일: 예시 데이터 불러오기 (연남 작은부엌 야간 누적 문의 10건 적재)';
+        targetEl = document.getElementById('btn-demo-load');
+      } else if (stepNum === 2) {
+        handleRunAfk();
+        demoState.bannerText = '데모 2/5 · 지금 하는 일: 야간 자동 응대 실행 (규칙 대조 3분류·안전 격리·회신 초안 생성)';
+        targetEl = document.getElementById('btn-run-afk');
+      } else if (stepNum === 3) {
+        handleSelectTab('owner_review');
+        demoState.bannerText = "데모 3/5 · 지금 하는 일: '사장님 확인 대기' 탭 열기 (정원 초과·휴무·애매 문의 확인)";
+        targetEl = document.getElementById('tab-owner-review');
+      } else if (stepNum === 4) {
+        var wsState = ensureWorkspaceState(state.activeWorkspaceId);
+        var ownerTarget = null;
+        for (var i = 0; i < wsState.items.length; i++) {
+          if (wsState.items[i].bucket === 'owner_review' && wsState.items[i].status === 'owner_review') {
+            ownerTarget = wsState.items[i];
+            break;
+          }
+        }
+        if (!ownerTarget) {
+          for (var j = 0; j < wsState.items.length; j++) {
+            if (wsState.items[j].bucket === 'owner_review') {
+              ownerTarget = wsState.items[j];
+              break;
+            }
+          }
+        }
+        if (ownerTarget) {
+          handleDecision(ownerTarget.id, 'confirm');
+        }
+        demoState.bannerText = "데모 4/5 · 지금 하는 일: 예외 1건 '확정하기' 클릭 (사장님 확정 전환 · 대기 건수 감소)";
+        if (ownerTarget && typeof document.querySelector === 'function') {
+          targetEl = document.querySelector('[data-card-id="' + ownerTarget.id + '"]');
+        }
+        if (!targetEl) {
+          targetEl = document.getElementById('inquiry-list');
+        }
+      } else if (stepNum === 5) {
+        demoState.bannerText = '데모 5/5 · 지금 하는 일: 지표 카드·정확도 리포트 확인 (30건 정확도 100% · 월 절감 곱셈표)';
+        targetEl = document.getElementById('report-metrics') || document.getElementById('report-section');
+      }
+    } finally {
+      demoState.internalCall = false;
+    }
+
+    renderDemoBanner();
+    applyDemoHighlight(targetEl);
+    scheduleDemoTick(tickDemoTour);
+  }
+
+  function startDemoTour() {
+    stopDemoTour();
+    demoState.active = true;
+    demoState.finished = false;
+    runDemoStep(1);
   }
 
   function renderWorkspaceHeader(ws) {
@@ -4728,16 +5084,32 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
   function bindEvents() {
     var btnDemo = document.getElementById('btn-demo-load');
     var btnRun = document.getElementById('btn-run-afk');
+    var btnDemoTour = document.getElementById('btn-demo-tour');
     var btnReset = document.getElementById('btn-reset');
     var btnRetry = document.getElementById('btn-retry');
     var btnCopyAll = document.getElementById('btn-copy-all');
     var btnAddInquiry = document.getElementById('btn-add-inquiry');
     var btnSaveRules = document.getElementById('btn-save-rules');
     var btnResetRules = document.getElementById('btn-reset-rules');
+    var demoBanner = document.getElementById('demo-tour-banner');
 
     if (btnDemo) btnDemo.addEventListener('click', handleLoadDemo);
     if (btnRun) btnRun.addEventListener('click', handleRunAfk);
+    if (btnDemoTour) btnDemoTour.addEventListener('click', startDemoTour);
     if (btnReset) btnReset.addEventListener('click', handleReset);
+    if (demoBanner) {
+      demoBanner.addEventListener('click', function (ev) {
+        var targetNode = ev.target && ev.target.nodeType === 3 ? ev.target.parentElement : ev.target;
+        var btn = targetNode && typeof targetNode.closest === 'function' ? targetNode.closest('button[data-demo-action]') : null;
+        if (!btn) return;
+        var action = btn.getAttribute('data-demo-action');
+        if (action === 'stop') {
+          stopDemoTour();
+        } else if (action === 'restart') {
+          restartFromDemo();
+        }
+      });
+    }
     if (btnCopyAll) btnCopyAll.addEventListener('click', handleCopyAllReplies);
     if (btnAddInquiry) {
       btnAddInquiry.addEventListener('click', function () {
@@ -4831,7 +5203,21 @@ window.__MAGAM_SAMPLES__ = [{"id":"inq_r01","workspace_id":"ws_restaurant","cust
     selectJourneyPersona: handleSelectJourneyPersona,
     copyReply: handleCopyReply,
     copyAllReplies: handleCopyAllReplies,
-    reset: handleReset
+    reset: handleReset,
+    startDemoTour: startDemoTour,
+    stopDemoTour: stopDemoTour,
+    restartFromDemo: restartFromDemo,
+    getDemoState: function () {
+      return {
+        active: demoState.active,
+        finished: demoState.finished,
+        stepIndex: demoState.stepIndex,
+        totalSteps: demoState.totalSteps,
+        bannerText: demoState.bannerText,
+        highlightId: demoState.highlightEl ? (demoState.highlightEl.id || demoState.highlightEl.getAttribute('data-card-id') || '') : '',
+        highlightCleared: demoState.highlightCleared
+      };
+    }
   };
 
   restoreState();
